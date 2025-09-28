@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo Post</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="grey lighten-4">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-wrapper teal">
+      <a href="/posts" class="brand-logo center">Social Media</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h4 class="center-align">Crear Nuevo Post</h4>
+
+    <!-- Mostrar errores si existen -->
+    <% if (typeof error !== "undefined") { %>
+      <div class="card-panel red lighten-2 white-text">
+        <%= error %>
+      </div>
+    <% } %>
+
+    <form action="/posts" method="POST">
+      <!-- UserId oculto: reemplaza con un _id válido de tu colección users -->
+      <input type="hidden" name="userId" value="68d83613a3971c1dedab7a28">
+
+      <div class="input-field">
+        <input id="title" name="title" type="text" required>
+        <label for="title">Título</label>
+      </div>
+
+      <div class="input-field">
+        <textarea id="content" name="content" class="materialize-textarea" required></textarea>
+        <label for="content">Contenido</label>
+      </div>
+
+      <div class="input-field">
+        <input id="imageUrl" name="imageUrl" type="text">
+        <label for="imageUrl">URL de la Imagen</label>
+      </div>
+
+      <div class="input-field">
+        <input id="hashtags" name="hashtags" type="text">
+        <label for="hashtags">Hashtags (separados por comas)</label>
+      </div>
+
+      <div class="center-align">
+        <button type="submit" class="btn waves-effect waves-light teal">
+          <i class="material-icons left">save</i>Guardar
+        </button>
+        <a href="/posts" class="btn grey">Cancelar</a>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
